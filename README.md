@@ -1,78 +1,83 @@
-# 匿名化ツール (Anonymizer Tool)
-
-医療・研究データのID匿名化を一括で行うWindows向けデスクトップアプリケーション
+<h1 align="center">
+  🔐 匿名化ツール
+</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-blue" alt="Python">
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078d4" alt="Windows">
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
+  <strong>Toshi's Midnight Laboratory</strong><br>
+  <em>深夜の研究室から生まれたデスクトップアプリ</em>
 </p>
 
-## 概要
+<p align="center">
+  <a href="https://toshi-lab.sakura.ne.jp/app-detail.html">🌐 公式サイト</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://toshi-lab.sakura.ne.jp/app-detail.html">⬇ ダウンロード</a>
+</p>
 
-フォルダをドラッグ&ドロップするだけで、フォルダ名・ファイル名・テキストファイル内容・DICOMタグに含まれるIDを一括匿名化。Feistel暗号化による可逆変換、対応表CSVの自動生成、DICOMタグ限定モードなど、研究データの取り扱いに必要な機能を揃えています。
+<p align="center">
+  <img src="https://img.shields.io/badge/version-v1.1.0-blue" alt="Version">
+  <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4" alt="Platform">
+  <img src="https://img.shields.io/badge/python-3.10+-3776AB" alt="Python">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
+</p>
 
-入力データの構造を自動判別し、ID名サブフォルダがある場合・親フォルダに直接DICOMがある場合・CSV/Excelのみの場合のいずれにも対応します。CSV/Excel内のID列は値のパターンから自動検出し、名前列はヘッダキーワードから自動検出して匿名化します。
+---
 
-## 主な機能
+医療・研究データのID匿名化を一括で行うデスクトップアプリケーション。
+
+フォルダをドラッグ&ドロップするだけで、フォルダ名・ファイル名・テキストファイル内容・DICOMタグに含まれるIDを一括匿名化。入力データの構造を自動判別し、ID名サブフォルダ・直接DICOM・CSV/Excelのみのいずれにも対応します。
+
+## Features
 
 - **3つの匿名化モード** — Feistel暗号化（可逆） / 対応表作成 / DICOMタグのみ
 - **データ構造の自動判別** — サブフォルダ / 直接DICOM / CSV・Excelのみ の3パターンに対応
-- **ID列の自動検出** — ヘッダ名ではなく列の値で判定し、桁数の異なるID列を正しく区別
+- **ID列の自動検出** — ヘッダ名ではなく列の値で判定、桁数の異なるID列を正しく区別
 - **名前列の自動検出** — ヘッダキーワードから患者名・氏名列を検出して空白化
-- **15種類のDICOMタグ** — 個別にON/OFF可能
+- **15種類のDICOMタグ書き換え** — 個別にON/OFF可能
 - **Office文書対応** — Excel / Word / PowerPoint 内のID置換
-- **ドラッグ&ドロップ** — フォルダをドロップするだけで実行
+- **暗号学的安全性** — Feistel cipher + PBKDF2-SHA256（131ビットエントロピー）
 
-## ダウンロード（ビルド済みexe）
+## Quick Start
 
-ビルド済みの実行ファイルは以下のサイトからダウンロードできます：
+### ビルド済み exe を使う
 
-**[Toshi's Midnight Laboratory - 匿名化ツール](https://toshi-lab.sakura.ne.jp/app-detail.html)**
+[公式サイト](https://toshi-lab.sakura.ne.jp/app-detail.html)からダウンロードしてすぐ使えます。インストール不要。
 
-## ソースからの実行
-
-### 必要環境
-
-- Python 3.10 以上
-- Windows 10 / 11
-
-### 依存ライブラリ
+### ソースから実行する
 
 ```bash
 pip install customtkinter pydicom openpyxl windnd
-```
-
-### 実行
-
-```bash
 python full_anonymizer.py
 ```
 
-### ビルド（exe化）
+### exe をビルドする
 
 ```bash
 pip install pyinstaller
 pyinstaller 匿名化ツール.spec
 ```
 
-`dist/匿名化ツール.exe` が生成されます。
+## Documentation
 
-## ファイル構成
+使い方・匿名化モードの詳細・対応データ構造・ID検出ロジック・暗号強度・FAQ は公式サイトに掲載しています：
 
-| ファイル | 説明 |
-|---|---|
-| `full_anonymizer.py` | メインソースコード（全機能を1ファイルに集約） |
-| `app_icon.ico` | アプリケーションアイコン |
-| `匿名化ツール.spec` | PyInstallerビルド設定 |
-| `THIRD_PARTY_LICENSES.txt` | サードパーティライセンス |
+**[📖 匿名化ツール ドキュメント](https://toshi-lab.sakura.ne.jp/app-detail.html)**
 
-## 詳細ドキュメント
+## Repository Structure
 
-機能の詳細説明（匿名化モード、データ構造パターン、ID列検出ロジック、暗号強度など）は、公式サイトを参照してください：
+```
+├── full_anonymizer.py          ソースコード（全機能1ファイル）
+├── app_icon.ico                アプリアイコン
+├── 匿名化ツール.spec            PyInstaller ビルド設定
+├── THIRD_PARTY_LICENSES.txt    サードパーティライセンス
+└── LICENSE                     MIT License
+```
 
-**[匿名化ツール 詳細ページ](https://toshi-lab.sakura.ne.jp/app-detail.html)**
+## License
 
-## ライセンス
+[MIT License](LICENSE)
 
-MIT License - 詳細は [LICENSE](LICENSE) を参照してください。
+---
+
+<p align="center">
+  <strong><a href="https://toshi-lab.sakura.ne.jp/">Toshi's Midnight Laboratory</a></strong><br>
+  <sub>誰もが寝静まった深夜に、ふと浮かんだアイデアをコードに変える。</sub>
+</p>
