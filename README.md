@@ -3,8 +3,7 @@
 </h1>
 
 <p align="center">
-  <strong>Toshi's Midnight Laboratory</strong><br>
-  <em>深夜の研究室から生まれたデスクトップアプリ</em>
+  <strong>Toshi's Midnight Laboratory</strong>
 </p>
 
 <p align="center">
@@ -79,5 +78,5 @@ pyinstaller 匿名化ツール.spec
 
 <p align="center">
   <strong><a href="https://toshi-lab.sakura.ne.jp/">Toshi's Midnight Laboratory</a></strong><br>
-  <sub>誰もが寝静まった深夜に、ふと浮かんだアイデアをコードに変える。</sub>
+  <sub>Apps from the midnight lab.</sub>
 </p>
